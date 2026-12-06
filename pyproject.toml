@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geosentinel-ai"
+version = "1.0.0"
+description = "GeoSentinel AI - AI-Powered Geospatial Disaster Prediction, Risk Assessment and Monitoring Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "sqlalchemy>=2.0.35",
+    "alembic>=1.13.3",
+    "python-multipart>=0.0.12",
+    "PyJWT>=2.9.0",
+    "bcrypt>=4.2.0",
+    "httpx>=0.27.2",
+    "pandas>=2.2.3",
+    "numpy>=2.1.0",
+    "scikit-learn>=1.5.2",
+    "xgboost>=2.1.1",
+    "lightgbm>=4.5.0",
+    "torch>=2.5.0",
+    "shap>=0.46.0",
+    "geopandas>=1.0.1",
+    "shapely>=2.0.6",
+    "pyproj>=3.7.0",
+    "rasterio>=1.4.1",
+    "folium>=0.18.0",
+    "plotly>=5.24.0",
+    "joblib>=1.4.2",
+    "pillow>=11.0.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+mlflow = [
+    "mlflow>=2.17.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
